@@ -1,0 +1,414 @@
+{
+    "success": true,
+    "reportDate": "2026-03-31",
+    "reportType": "SP2D",
+    "generatedAt": "2026-05-29T05:38:06.374Z",
+    "dataAvailability": {
+        "sp2d": true
+    },
+    "units": [
+        {
+            "unitId": 38,
+            "unitName": "Asisten Deputi Bina Keagamaan",
+            "parentId": 28,
+            "parentName": "Deputi Bidang Koordinasi Bidang Penguatan Karakter dan Jati Diri Bangsa",
+            "sp2d": {
+                "pagu": 500932000,
+                "realisasi": 19722000,
+                "sisa": 481210000,
+                "capaian": 3.94,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 18,
+            "unitName": "Asisten Deputi Kesejahteraan Lanjut Usia dan Penyandang Disabilitas",
+            "parentId": 13,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Keluarga dan Kependudukan",
+            "sp2d": {
+                "pagu": 211259000,
+                "realisasi": 31361750,
+                "sisa": 179897250,
+                "capaian": 14.85,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 14,
+            "unitName": "Asisten Deputi Ketahanan Keluarga dan Pembangunan Kependudukan",
+            "parentId": 13,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Keluarga dan Kependudukan",
+            "sp2d": {
+                "pagu": 721994000,
+                "realisasi": 32918921,
+                "sisa": 689075079,
+                "capaian": 4.56,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 40,
+            "unitName": "Asisten Deputi Pemajuan dan Pelestarian Kebudayaan",
+            "parentId": 28,
+            "parentName": "Deputi Bidang Koordinasi Bidang Penguatan Karakter dan Jati Diri Bangsa",
+            "sp2d": {
+                "pagu": 462687000,
+                "realisasi": 41375000,
+                "sisa": 421312000,
+                "capaian": 8.94,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 39,
+            "unitName": "Asisten Deputi Pemberdayaan Pemuda dan Peningkatan Prestasi Bangsa",
+            "parentId": 28,
+            "parentName": "Deputi Bidang Koordinasi Bidang Penguatan Karakter dan Jati Diri Bangsa",
+            "sp2d": {
+                "pagu": 643699000,
+                "realisasi": 45485000,
+                "sisa": 598214000,
+                "capaian": 7.07,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 17,
+            "unitName": "Asisten Deputi Pemenuhan Hak Perlindungan dan Pemberdayaan Perempuan",
+            "parentId": 13,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Keluarga dan Kependudukan",
+            "sp2d": {
+                "pagu": 235762000,
+                "realisasi": 34613450,
+                "sisa": 201148550,
+                "capaian": 14.68,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 43,
+            "unitName": "Asisten Deputi Penanganan Bencana",
+            "parentId": 29,
+            "parentName": "Deputi Bidang Koordinasi Penanggulangan Bencana dan Konflik Sosial",
+            "sp2d": {
+                "pagu": 369152000,
+                "realisasi": 21235000,
+                "sisa": 347917000,
+                "capaian": 5.75,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 45,
+            "unitName": "Asisten Deputi Penanganan Pascakonflik Sosial",
+            "parentId": 29,
+            "parentName": "Deputi Bidang Koordinasi Penanggulangan Bencana dan Konflik Sosial",
+            "sp2d": {
+                "pagu": 624801000,
+                "realisasi": 28813000,
+                "sisa": 595988000,
+                "capaian": 4.61,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 31,
+            "unitName": "Asisten Deputi Pendidikan Anak Usia Dini dan Dasar",
+            "parentId": 27,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Pendidikan",
+            "sp2d": {
+                "pagu": 496691000,
+                "realisasi": 100508475,
+                "sisa": 396182525,
+                "capaian": 20.24,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 32,
+            "unitName": "Asisten Deputi Pendidikan Menengah dan Tinggi",
+            "parentId": 27,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Pendidikan",
+            "sp2d": {
+                "pagu": 384108000,
+                "realisasi": 78652476,
+                "sisa": 305455524,
+                "capaian": 20.48,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 37,
+            "unitName": "Asisten Deputi Penguatan Budi Pekerti",
+            "parentId": 28,
+            "parentName": "Deputi Bidang Koordinasi Bidang Penguatan Karakter dan Jati Diri Bangsa",
+            "sp2d": {
+                "pagu": 544149000,
+                "realisasi": 26991000,
+                "sisa": 517158000,
+                "capaian": 4.96,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 42,
+            "unitName": "Asisten Deputi Pengurangan Risiko Bencana",
+            "parentId": 29,
+            "parentName": "Deputi Bidang Koordinasi Penanggulangan Bencana dan Konflik Sosial",
+            "sp2d": {
+                "pagu": 420217000,
+                "realisasi": 32317000,
+                "sisa": 387900000,
+                "capaian": 7.69,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 23,
+            "unitName": "Asisten Deputi Peningkatan Akses dan Mutu Pelayanan Kesehatan",
+            "parentId": 20,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Kesehatan",
+            "sp2d": {
+                "pagu": 517462000,
+                "realisasi": 71212101,
+                "sisa": 446249899,
+                "capaian": 13.76,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 26,
+            "unitName": "Asisten Deputi Peningkatan Gizi dan Pencegahan Stunting",
+            "parentId": 20,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Kesehatan",
+            "sp2d": {
+                "pagu": 446403000,
+                "realisasi": 90016186,
+                "sisa": 356386814,
+                "capaian": 20.16,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 24,
+            "unitName": "Asisten Deputi Peningkatan Kapasitas dan Ketahanan Kesehatan",
+            "parentId": 20,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Kesehatan",
+            "sp2d": {
+                "pagu": 274940000,
+                "realisasi": 61087602,
+                "sisa": 213852398,
+                "capaian": 22.22,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 34,
+            "unitName": "Asisten Deputi Peningkatan Kualitas Sumber Daya Manusia Pendidikan",
+            "parentId": 27,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Pendidikan",
+            "sp2d": {
+                "pagu": 497859000,
+                "realisasi": 72904627,
+                "sisa": 424954373,
+                "capaian": 14.64,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 25,
+            "unitName": "Asisten Deputi Peningkatan Sumber Daya Kesehatan",
+            "parentId": 20,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Kesehatan",
+            "sp2d": {
+                "pagu": 560523000,
+                "realisasi": 68831496,
+                "sisa": 491691504,
+                "capaian": 12.28,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 15,
+            "unitName": "Asisten Deputi Perlindungan dan Pemenuhan Hak Anak",
+            "parentId": 13,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Keluarga dan Kependudukan",
+            "sp2d": {
+                "pagu": 396462000,
+                "realisasi": 48226000,
+                "sisa": 348236000,
+                "capaian": 12.16,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 44,
+            "unitName": "Asisten Deputi Rehabilitasi dan Rekonstruksi",
+            "parentId": 29,
+            "parentName": "Deputi Bidang Koordinasi Penanggulangan Bencana dan Konflik Sosial",
+            "sp2d": {
+                "pagu": 508456000,
+                "realisasi": 109218452,
+                "sisa": 399237548,
+                "capaian": 21.48,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 33,
+            "unitName": "Asisten Deputi Riset Teknologi dan Kemitraan Industri",
+            "parentId": 27,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Pendidikan",
+            "sp2d": {
+                "pagu": 367165000,
+                "realisasi": 18678700,
+                "sisa": 348486300,
+                "capaian": 5.09,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 12,
+            "unitName": "Bagian Tata Usaha Deputi I",
+            "parentId": 13,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Keluarga dan Kependudukan",
+            "sp2d": {
+                "pagu": 69274000,
+                "realisasi": 19160000,
+                "sisa": 50114000,
+                "capaian": 27.66,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 22,
+            "unitName": "Bagian Tata Usaha Deputi II",
+            "parentId": 20,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Kesehatan",
+            "sp2d": {
+                "pagu": 6023000,
+                "realisasi": 6023000,
+                "sisa": 0,
+                "capaian": 100,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 30,
+            "unitName": "Bagian Tata Usaha Deputi III",
+            "parentId": 27,
+            "parentName": "Deputi Bidang Koordinasi Peningkatan Kualitas Pendidikan",
+            "sp2d": {
+                "pagu": 77999000,
+                "realisasi": 31704500,
+                "sisa": 46294500,
+                "capaian": 40.65,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 36,
+            "unitName": "Bagian Tata Usaha Deputi IV",
+            "parentId": 28,
+            "parentName": "Deputi Bidang Koordinasi Bidang Penguatan Karakter dan Jati Diri Bangsa",
+            "sp2d": {
+                "pagu": 45600000,
+                "realisasi": 26887000,
+                "sisa": 18713000,
+                "capaian": 58.96,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 41,
+            "unitName": "Bagian Tata Usaha Deputi V",
+            "parentId": 29,
+            "parentName": "Deputi Bidang Koordinasi Penanggulangan Bencana dan Konflik Sosial",
+            "sp2d": {
+                "pagu": 8400000,
+                "realisasi": 6530000,
+                "sisa": 1870000,
+                "capaian": 77.74,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 4,
+            "unitName": "Biro Digitalisasi dan Pengelolaan Informasi",
+            "parentId": 11,
+            "parentName": "Sekretariat Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+            "sp2d": {
+                "pagu": 258646000,
+                "realisasi": 27658000,
+                "sisa": 230988000,
+                "capaian": 10.69,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 2,
+            "unitName": "Biro Hukum Organisasi dan Tata Laksana",
+            "parentId": 11,
+            "parentName": "Sekretariat Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+            "sp2d": {
+                "pagu": 146278000,
+                "realisasi": 32548800,
+                "sisa": 113729200,
+                "capaian": 22.25,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 3,
+            "unitName": "Biro Komunikasi dan Persidangan",
+            "parentId": 11,
+            "parentName": "Sekretariat Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+            "sp2d": {
+                "pagu": 834203000,
+                "realisasi": 128016748,
+                "sisa": 706186252,
+                "capaian": 15.35,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 1,
+            "unitName": "Biro Manajemen Kinerja Kerja Sama dan Sumber Daya Manusia",
+            "parentId": 11,
+            "parentName": "Sekretariat Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+            "sp2d": {
+                "pagu": 3323035000,
+                "realisasi": 403935480,
+                "sisa": 2919099520,
+                "capaian": 12.16,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 5,
+            "unitName": "Biro Umum dan Keuangan",
+            "parentId": 11,
+            "parentName": "Sekretariat Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+            "sp2d": {
+                "pagu": 160566997000,
+                "realisasi": 38783837740,
+                "sisa": 121783159260,
+                "capaian": 24.15,
+                "hasData": true
+            }
+        },
+        {
+            "unitId": 6,
+            "unitName": "Inspektorat",
+            "parentId": 11,
+            "parentName": "Sekretariat Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+            "sp2d": {
+                "pagu": 417967000,
+                "realisasi": 87084385,
+                "sisa": 330882615,
+                "capaian": 20.84,
+                "hasData": true
+            }
+        }
+    ]
+}

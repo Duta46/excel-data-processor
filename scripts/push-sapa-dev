@@ -1,0 +1,80 @@
+#!/bin/bash
+
+# ==============================================================================
+# Script push-sapa-dev: Push code ke GitLab dan Deploy ke Server Digi
+# ==============================================================================
+
+# Pastikan tools git & ssh ada
+for tool in git ssh; do
+    if ! command -v $tool &> /dev/null; then
+        echo "Error: Tool '$tool' tidak ditemukan di system."
+        exit 1
+    fi
+done
+
+# Menampilkan bantuan
+show_help() {
+    echo "Penggunaan:"
+    echo "  $0                 - Jalankan push git & deploy ke server Digi"
+    exit 0
+}
+
+# Parsing argument
+if [ "$1" == "--help" ] || [ "$1" == "-h" ]; then
+    show_help
+fi
+
+# ==============================================================================
+# PEKERJAAN 1: PUSH CODE KE SAPA-DEV (GITLAB)
+# ==============================================================================
+echo "============================================="
+echo "1. PUSH CODE KE SAPA-DEV (GITLAB)"
+echo "============================================="
+
+# Cek apakah ada perubahan lokal yang belum di-commit
+if ! git diff-index --quiet HEAD --; then
+    echo "⚠️  PERINGATAN: Ada perubahan lokal yang belum di-commit!"
+    git status -s
+    echo "---------------------------------------------"
+    read -p "Apakah Anda ingin melakukan commit otomatis terlebih dahulu? (y/N): " COMMIT_AUTO
+    if [[ "$COMMIT_AUTO" =~ ^[yY]([eE][sS])?$ ]]; then
+        read -p "Masukkan pesan commit (default: 'Auto-commit sebelum push'): " COMMIT_MSG
+        if [ -z "$COMMIT_MSG" ]; then
+            COMMIT_MSG="Auto-commit sebelum push"
+        fi
+        echo "Menjalankan git add -A dan git commit..."
+        git add -A
+        if git commit -m "$COMMIT_MSG"; then
+            echo "✅ Berhasil commit perubahan!"
+        else
+            echo "❌ GAGAL melakukan commit!"
+            exit 1
+        fi
+    else
+        echo "Proses dihentikan oleh user."
+        exit 1
+    fi
+fi
+
+echo "Menjalankan: git push gitlab preDev:dev..."
+if git push gitlab preDev:dev --force; then
+    echo "✅ Berhasil push code ke GitLab (preDev -> dev)!"
+else
+    echo "❌ GAGAL push code ke GitLab! Proses deploy dibatalkan."
+    exit 1
+fi
+
+# ==============================================================================
+# PEKERJAAN 1.5: DEPLOY KE SERVER SEMENTARA (DIGI)
+# ==============================================================================
+echo
+echo "============================================="
+echo "1.5. DEPLOY KE SERVER DIGI"
+echo "============================================="
+echo "Menjalankan deploy di server digi@192.168.10.133..."
+if ssh digi@192.168.10.133 "cd ~/srv/sapa && git fetch origin && git checkout dev && git pull origin dev && BUILD_ALWAYS=yes ./scripts/deploy.sh deploy dev"; then
+    echo "✅ Berhasil deploy di server digi!"
+else
+    echo "❌ GAGAL deploy di server digi!"
+    exit 1
+fi

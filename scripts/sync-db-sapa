@@ -1,0 +1,201 @@
+#!/bin/bash
+
+# ==============================================================================
+# Script sync-db-sapa: Sinkronisasi database SAPA AI
+# ==============================================================================
+
+# Definisikan kredensial & koneksi
+DB_USER="sapa_user"
+DB_PASS="SapaAI2025Secure!"
+DB_NAME="sapa_ai"
+
+DB_145_HOST="192.168.10.145"
+DB_145_PORT="5433"
+DB_145_URL="postgresql://$DB_USER:$DB_PASS@$DB_145_HOST:$DB_145_PORT/$DB_NAME"
+
+DB_149_HOST="192.168.10.149"
+DB_149_PORT="5432"
+DB_149_URL="postgresql://$DB_USER:$DB_PASS@$DB_149_HOST:$DB_149_PORT/$DB_NAME"
+
+# Direktori backup sementara
+SCRATCH_DIR="$(dirname "$0")/../scratch"
+mkdir -p "$SCRATCH_DIR"
+TEMP_DUMP="$SCRATCH_DIR/sapa_ai_sync_temp.dump"
+
+# Tentukan arah sinkronisasi DB default (Prod .145 -> Dev .149)
+DIRECTION="145to149"
+FORCE=false
+
+# Pastikan tools pg_dump, pg_restore, psql ada
+for tool in pg_dump pg_restore psql; do
+    if ! command -v $tool &> /dev/null; then
+        echo "Error: Tool '$tool' tidak ditemukan di system."
+        exit 1
+    fi
+done
+
+# Menampilkan bantuan
+show_help() {
+    echo "Penggunaan:"
+    echo "  $0                 - Jalankan sinkronisasi DB interaktif (default: 145to149)"
+    echo "  $0 145to149        - Copy DB dari .145 (Prod) ke .149 (Dev)"
+    echo "  $0 149to145        - Copy DB dari .149 (Dev) ke .145 (Prod)"
+    exit 0
+}
+
+# Parsing argument
+if [ "$1" == "--help" ] || [ "$1" == "-h" ]; then
+    show_help
+fi
+
+if [ -n "$1" ]; then
+    if [ "$1" == "145to149" ] || [ "$1" == "149to145" ]; then
+        DIRECTION="$1"
+        FORCE=true
+    else
+        echo "Argumen '$1' tidak valid!"
+        show_help
+    fi
+fi
+
+# ==============================================================================
+# SINKRONISASI DATABASE (POSTGRESQL)
+# ==============================================================================
+echo "============================================="
+echo "SINKRONISASI DATABASE SAPA AI"
+echo "============================================="
+
+# Jika interaktif (tanpa argumen arah), minta user memilih arah sinkronisasi
+if [ -z "$1" ]; then
+    echo "Pilih arah sinkronisasi database:"
+    echo "1) Dari 192.168.10.145:5433 (.145 / Prod) ke 192.168.10.149:5432 (.149 / Dev) [Default]"
+    echo "2) Dari 192.168.10.149:5432 (.149 / Dev) ke 192.168.10.145:5433 (.145 / Prod)"
+    echo "3) Batal"
+    echo "----------------------------------------------------------"
+    read -p "Masukkan pilihan (1/2/3, default 1): " PILIHAN
+    echo
+
+    if [ "$PILIHAN" == "2" ]; then
+        DIRECTION="149to145"
+    elif [ "$PILIHAN" == "3" ]; then
+        echo "Proses sinkronisasi DB dibatalkan."
+        exit 0
+    elif [ -n "$PILIHAN" ] && [ "$PILIHAN" != "1" ]; then
+        echo "Pilihan tidak valid. Sinkronisasi DB dibatalkan."
+        exit 1
+    fi
+fi
+
+if [ "$DIRECTION" == "145to149" ]; then
+    SOURCE_HOST="$DB_145_HOST"
+    SOURCE_PORT="$DB_145_PORT"
+    SOURCE_URL="$DB_145_URL"
+    SOURCE_NAME="192.168.10.145:5433 (Prod)"
+
+    TARGET_HOST="$DB_149_HOST"
+    TARGET_PORT="$DB_149_PORT"
+    TARGET_URL="$DB_149_URL"
+    TARGET_NAME="192.168.10.149:5432 (Dev)"
+else
+    SOURCE_HOST="$DB_149_HOST"
+    SOURCE_PORT="$DB_149_PORT"
+    SOURCE_URL="$DB_149_URL"
+    SOURCE_NAME="192.168.10.149:5432 (Dev)"
+
+    TARGET_HOST="$DB_145_HOST"
+    TARGET_PORT="$DB_145_PORT"
+    TARGET_URL="$DB_145_URL"
+    TARGET_NAME="192.168.10.145:5433 (Prod)"
+fi
+
+echo "Detail Sinkronisasi DB:"
+echo "  Source : $SOURCE_NAME"
+echo "  Target : $TARGET_NAME"
+echo "---------------------------------------------"
+
+# Konfirmasi jika tidak dijalankan dengan argumen langsung
+if [ "$FORCE" = false ]; then
+    read -p "PERINGATAN: Seluruh tabel di target ($TARGET_NAME) akan DIHAPUS TOTAL dan ditimpa! Lanjutkan? (y/N): " CONFIRM
+    if [[ ! "$CONFIRM" =~ ^[yY]([eE][sS])?$ ]]; then
+        echo "Sinkronisasi DB dibatalkan oleh user."
+        exit 0
+    fi
+fi
+
+# 1. Cek Koneksi ke Source & Target
+echo "Mengecek konektivitas database..."
+if ! pg_isready -h "$SOURCE_HOST" -p "$SOURCE_PORT" -t 3 &> /dev/null; then
+    echo "Error: Database Source ($SOURCE_NAME) tidak dapat dihubungi!"
+    exit 1
+fi
+if ! pg_isready -h "$TARGET_HOST" -p "$TARGET_PORT" -t 3 &> /dev/null; then
+    echo "Error: Database Target ($TARGET_NAME) tidak dapat dihubungi!"
+    exit 1
+fi
+echo "      Koneksi ke database Source dan Target OK."
+
+# 2. Dump Database Source
+echo "Mengekstrak data dari Source ($SOURCE_NAME)..."
+if pg_dump -d "$SOURCE_URL" -F c -b -v -f "$TEMP_DUMP" &> /dev/null; then
+    echo "      Ekstrak berhasil."
+else
+    echo "Error: Gagal melakukan pg_dump dari source!"
+    rm -f "$TEMP_DUMP"
+    exit 1
+fi
+
+# 3. Hapus Semua Tabel di Target
+echo "Mengosongkan database Target ($TARGET_NAME)..."
+psql -d "$TARGET_URL" -c "
+DO \$\$ DECLARE
+    r RECORD;
+BEGIN
+    FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP
+        EXECUTE 'DROP TABLE IF EXISTS public.' || quote_ident(r.tablename) || ' CASCADE';
+    END LOOP;
+    FOR r IN (SELECT viewname FROM pg_views WHERE schemaname = 'public') LOOP
+        EXECUTE 'DROP VIEW IF EXISTS public.' || quote_ident(r.viewname) || ' CASCADE';
+    END LOOP;
+    FOR r IN (SELECT sequencename FROM pg_sequences WHERE schemaname = 'public') LOOP
+        EXECUTE 'DROP SEQUENCE IF EXISTS public.' || quote_ident(r.sequencename) || ' CASCADE';
+    END LOOP;
+END \$\$;" &> /dev/null
+
+if [ $? -eq 0 ]; then
+    echo "      Target berhasil dikosongkan."
+else
+    echo "Error: Gagal mengosongkan database target!"
+    rm -f "$TEMP_DUMP"
+    exit 1
+fi
+
+# 4. Restorasi ke Target
+echo "Mengimpor data ke Target ($TARGET_NAME)..."
+pg_restore -d "$TARGET_URL" "$TEMP_DUMP" &> /dev/null
+
+# 5. Verifikasi hasil restorasi
+SOURCE_TABLES_COUNT=$(psql -d "$SOURCE_URL" -t -A -c "SELECT count(*) FROM pg_tables WHERE schemaname = 'public';")
+TARGET_TABLES_COUNT=$(psql -d "$TARGET_URL" -t -A -c "SELECT count(*) FROM pg_tables WHERE schemaname = 'public';")
+
+SOURCE_USERS_COUNT=$(psql -d "$SOURCE_URL" -t -A -c "SELECT count(*) FROM users;" 2>/dev/null || echo "N/A")
+TARGET_USERS_COUNT=$(psql -d "$TARGET_URL" -t -A -c "SELECT count(*) FROM users;" 2>/dev/null || echo "N/A")
+
+SOURCE_ACTIVITIES_COUNT=$(psql -d "$SOURCE_URL" -t -A -c "SELECT count(*) FROM activities;" 2>/dev/null || echo "N/A")
+TARGET_ACTIVITIES_COUNT=$(psql -d "$TARGET_URL" -t -A -c "SELECT count(*) FROM activities;" 2>/dev/null || echo "N/A")
+
+echo "---------------------------------------------"
+echo "               HASIL VERIFIKASI              "
+echo "---------------------------------------------"
+echo "Jumlah Tabel    : Source ($SOURCE_TABLES_COUNT) vs Target ($TARGET_TABLES_COUNT)"
+echo "Jumlah Users    : Source ($SOURCE_USERS_COUNT) vs Target ($TARGET_USERS_COUNT)"
+echo "Jumlah Activity : Source ($SOURCE_ACTIVITIES_COUNT) vs Target ($TARGET_ACTIVITIES_COUNT)"
+echo "---------------------------------------------"
+
+# Hapus dump sementara
+rm -f "$TEMP_DUMP"
+
+if [ "$SOURCE_TABLES_COUNT" -eq "$TARGET_TABLES_COUNT" ] && [ "$SOURCE_TABLES_COUNT" -gt 0 ]; then
+    echo "✅ SINKRONISASI DATABASE BERHASIL!"
+else
+    echo "⚠️  PERINGATAN: Ada ketidakcocokan jumlah tabel setelah restorasi!"
+fi

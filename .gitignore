@@ -1,0 +1,56 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist.root-owned.*/
+dist-ssr
+*.tsbuildinfo
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.*
+env.backup
+!.env.example
+.qwenignore
+
+# Local deployment/runtime artifacts
+ssl/
+
+# Local PDF samples
+/rkb *.pdf
+
+# Activity uploads
+activity_uploads/
+
+# Database files
+server/database.sqlite
+excel-processor.db
+
+# Local debug/temp files
+config_temp.conf
+contohapi.json
+pm2_show_sapa_auth.txt
+test-500.js
+test-db.js
+test-dball.js
+test-load.js
+laporan-harian-*.md
